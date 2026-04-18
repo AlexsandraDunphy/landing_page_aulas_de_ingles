@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fale Inglês de Verdade | Aulas com Cyntia Santos</title>
+  <meta name="description" content="Aprenda a falar inglês com confiança com aulas práticas, personalizadas e focadas em conversação com Cyntia Santos." />
+  <style>
+    :root {
+      --navy: #0a2342;
+      --navy-2: #102f57;
+      --red: #c62828;
+      --red-2: #e53935;
+      --white: #ffffff;
+      --ice: #f5f9ff;
+      --text: #f8fbff;
+      --muted: #d7e3f3;
+      --ink: #0d1b2a;
+      --line: rgba(255,255,255,0.14);
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(4, 15, 32, 0.32);
+      --radius: 22px;
+      --max: 1140px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(229,57,53,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 24%),
+        linear-gradient(180deg, #091a33 0%, #0a2342 38%, #0d2b50 100%);
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 26px 0 78px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,0.045) 0,
+          rgba(255,255,255,0.045) 14px,
+          transparent 14px,
+          transparent 38px
+        );
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198,40,40,0.35), transparent 65%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .brand span { color: #ffdddd; }
+
+    .nav-cta {
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 34px;
+      align-items: center;
+      padding-top: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -1.8px;
+      margin: 18px 0 18px;
+      max-width: 760px;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 18px;
+    }
+
+    .hero-strong {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff7f7;
+      margin: 0 0 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--red-2), var(--red));
+      color: var(--white);
+      box-shadow: 0 18px 40px rgba(198,40,40,0.34);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-notes span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.16), transparent 40%),
+        linear-gradient(315deg, rgba(198,40,40,0.18), transparent 35%);
+      pointer-events: none;
+    }
+
+    .mini-title {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      color: #fff0f0;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(198,40,40,0.20);
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 14px;
+    }
+
+    .hero-card h3,
+    .hero-card p,
+    .hero-card ul,
+    .hero-card div { position: relative; z-index: 1; }
+
+    .price {
+      font-size: 58px;
+      line-height: 1;
+      font-weight: 900;
+      margin: 14px 0 10px;
+    }
+
+    .price small {
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .card-list {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      color: #f6fbff;
+    }
+
+    .card-list li:last-child { border-bottom: 0; }
+
+    section {
+      padding: 74px 0;
+      position: relative;
+    }
+
+    .section-light {
+      background: linear-gradient(180deg, #f9fbff 0%, #eef4fb 100%);
+      color: var(--ink);
+    }
+
+    .section-light .section-head p,
+    .section-light .card p,
+    .section-light .about-box p,
+    .section-light .about-highlight p,
+    .section-light details p {
+      color: #4e647c;
+    }
+
+    .section-head {
+      max-width: 760px;
+      text-align: center;
+      margin: 0 auto 30px;
+    }
+
+    h2 {
+      font-size: clamp(31px, 4.6vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -1.1px;
+      margin: 0 0 14px;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .grid-3, .grid-2, .proof-grid, .about-wrap {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-3, .proof-grid { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .about-wrap { grid-template-columns: 0.96fr 1.04fr; align-items: stretch; }
+
+    .card,
+    .about-box,
+    .about-highlight,
+    .proof-item,
+    details,
+    .cta-box {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      padding: 28px;
+      background: var(--white);
+      border: 1px solid rgba(10,35,66,0.08);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--red-2));
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: var(--navy);
+    }
+
+    .problem .card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7f7 100%);
+    }
+
+    .benefit .card {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+    }
+
+    .about-box,
+    .about-highlight {
+      padding: 32px;
+      background: var(--white);
+      border: 1px solid rgba(10,35,66,0.08);
+      color: var(--ink);
+    }
+
+    .about-highlight {
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+    }
+
+    .proof {
+      background: linear-gradient(180deg, #0d2748 0%, #0b213d 100%);
+    }
+
+    .proof-item {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .proof-item strong {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .faq {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    details {
+      background: var(--white);
+      border: 1px solid rgba(10,35,66,0.08);
+      padding: 20px 22px;
+      color: var(--ink);
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    details p { margin: 14px 0 0; }
+
+    .final-cta {
+      padding-bottom: 88px;
+    }
+
+    .cta-box {
+      padding: 44px 28px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(198,40,40,0.95), rgba(161,26,26,0.98)),
+        linear-gradient(180deg, var(--red-2), var(--red));
+      border: 1px solid rgba(255,255,255,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), transparent 36%);
+      pointer-events: none;
+    }
+
+    .cta-box > * { position: relative; z-index: 1; }
+
+    .cta-box p {
+      max-width: 760px;
+      margin: 0 auto 18px;
+      font-size: 18px;
+      color: #fff5f5;
+    }
+
+    .price-line {
+      font-size: 30px;
+      font-weight: 900;
+      margin: 10px 0 18px;
+      color: #ffffff;
+    }
+
+    footer {
+      padding: 26px 0 36px;
+      text-align: center;
+      color: #d3dceb;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+      background: #08182f;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .proof-grid,
+      .about-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .hero-card,
+      .card,
+      .about-box,
+      .about-highlight,
+      .proof-item,
+      .cta-box,
+      details {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      h1 { letter-spacing: -1.1px; }
+      .lead { font-size: 17px; }
+      .btn { width: 100%; }
+      .cta-row { flex-direction: column; }
+      .hero-notes { flex-direction: column; align-items: flex-start; }
+      .price { font-size: 46px; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="nav">
+        <div class="brand">Cyntia <span>Santos</span></div>
+        <a class="nav-cta" href="https://wa.me/5511983257263" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="badge">Aulas de inglês com foco em conversação</span>
+          <h1>Você não precisa estudar por anos para começar a falar inglês com confiança.</h1>
+          <p class="lead">Aprenda com aulas práticas, personalizadas e diretas ao ponto, focadas no que realmente faz diferença: falar, entender e se comunicar no dia a dia.</p>
+          <p class="hero-strong">Destrave sua conversação em poucas semanas com um método simples, leve e focado no seu objetivo.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://wa.me/5511983257263?text=Ol%C3%A1%2C%20quero%20agendar%20minha%20primeira%20aula%20de%20ingl%C3%AAs" target="_blank" rel="noopener noreferrer">Quero começar agora</a>
+            <a class="btn btn-secondary" href="#como-funciona">Ver como funciona</a>
+          </div>
+
+          <div class="hero-notes">
+            <span>Aulas individuais</span>
+            <span>100% personalizadas</span>
+            <span>Primeira conversa sem compromisso</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="mini-title">Oferta atual</div>
+          <h3 style="margin:0; font-size:28px;">Aulas práticas para destravar o vocabulário</h3>
+          <div class="price">R$60 <small>/ hora</small></div>
+          <p style="color: var(--muted); margin: 0;">Ideal para quem quer ganhar confiança, melhorar a conversação e usar o inglês na vida real.</p>
+          <ul class="card-list">
+            <li>Plano alinhado ao seu nível e objetivo</li>
+            <li>Foco em conversação, escuta e vocabulário útil</li>
+            <li>Aulas sem enrolação e com aplicação prática</li>
+            <li>Atendimento próximo e personalizado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="problem section-light">
+    <div class="container">
+      <div class="section-head">
+        <h2>Se você sente que já tentou, mas ainda trava para falar...</h2>
+        <p>Você não precisa de mais teoria solta. Precisa de prática guiada, confiança e um método que faça sentido para a sua rotina.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Entende, mas não fala</h3>
+          <p>Você até reconhece palavras e expressões, mas na hora de conversar as frases não saem.</p>
+        </div>
+        <div class="card">
+          <h3>Começa e para</h3>
+          <p>Já tentou estudar antes, mas faltou direção, constância ou um processo que realmente funcionasse para você.</p>
+        </div>
+        <div class="card">
+          <h3>Tem medo de errar</h3>
+          <p>A vergonha e a insegurança te impedem de praticar, mesmo sabendo que falar é o caminho para evoluir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <h2>Como você vai aprender</h2>
+        <p>Um formato pensado para acelerar sua comunicação no inglês de forma natural, objetiva e adaptada à sua realidade.</p>
+      </div>
+
+      <div class="grid-3 benefit">
+        <div class="card">
+          <h3>Aulas personalizadas</h3>
+          <p>Cada aula é ajustada ao seu nível, às suas dificuldades e ao que você quer alcançar com o inglês.</p>
+        </div>
+        <div class="card">
+          <h3>Foco em conversação</h3>
+          <p>Você pratica situações reais, melhora sua escuta e aprende a responder com mais segurança e naturalidade.</p>
+        </div>
+        <div class="card">
+          <h3>Conteúdo sem enrolação</h3>
+          <p>Nada de excesso de teoria. O foco é aprender o que você realmente vai usar em conversas, trabalho e viagens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="about-wrap">
+        <div class="about-box">
+          <div class="mini-title" style="background: rgba(10,35,66,0.08); color: var(--navy); border-color: rgba(10,35,66,0.08);">Sobre a professora</div>
+          <h2 style="margin-top:0; font-size:38px; color: var(--navy);">Cyntia Santos</h2>
+          <p>Sou apaixonada pela língua inglesa e utilizo o idioma há mais de 10 anos. Ao longo desse tempo, desenvolvi prática constante de comunicação e contato com o inglês no dia a dia.</p>
+          <p>Meu objetivo é ajudar você a sair da trava, ganhar confiança e finalmente falar inglês de forma mais natural, leve e útil para a sua vida.</p>
+        </div>
+
+        <div class="about-highlight">
+          <div class="mini-title" style="background: rgba(198,40,40,0.10); color: var(--red); border-color: rgba(198,40,40,0.10);">O diferencial</div>
+          <p>Mais do que ensinar regras, o foco das aulas é fazer você usar o inglês com segurança.</p>
+          <p>Você aprende com direcionamento, apoio e prática real, sem a pressão de precisar ser perfeito para começar a falar.</p>
+          <p><strong style="color: var(--navy);">Aqui, o inglês deixa de ser um bloqueio e passa a ser uma ferramenta.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="container">
+      <div class="section-head">
+        <h2>O que você pode conquistar com esse aprendizado</h2>
+        <p>Quando a prática certa acontece com consistência, o inglês começa a fazer parte da sua rotina de verdade.</p>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-item">
+          <strong>+ confiança</strong>
+          <span>Para conversar sem travar em toda frase</span>
+        </div>
+        <div class="proof-item">
+          <strong>+ desempenho</strong>
+          <span>Para se destacar melhor no ambiente profissional</span>
+        </div>
+        <div class="proof-item">
+          <strong>+ liberdade</strong>
+          <span>Para usar o inglês em viagens e situações do dia a dia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <h2>Perguntas frequentes</h2>
+        <p>Tire suas dúvidas antes de agendar sua primeira conversa.</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>As aulas são para iniciantes?</summary>
+          <p>Sim. As aulas podem ser adaptadas para iniciantes e também para quem já estudou antes, mas ainda sente dificuldade para falar.</p>
+        </details>
+
+        <details>
+          <summary>Como funciona a primeira conversa sem compromisso?</summary>
+          <p>É um primeiro contato para entender seu nível, seu objetivo e mostrar como as aulas podem te ajudar na prática, sem pressão.</p>
+        </details>
+
+        <details>
+          <summary>As aulas são individuais?</summary>
+          <p>Sim. O foco é oferecer uma experiência personalizada, com atenção ao seu ritmo e às suas necessidades.</p>
+        </details>
+
+        <details>
+          <summary>Qual o valor da aula?</summary>
+          <p>O valor atual é de <strong>R$60 por hora</strong>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-box">
+        <div class="mini-title">Comece agora</div>
+        <h2 style="margin-top:0;">Seu inglês pode evoluir muito mais rápido com a orientação certa.</h2>
+        <p>Chega de adiar. Dê o próximo passo para falar com mais confiança e transformar o inglês em algo realmente útil na sua vida.</p>
+        <div class="price-line">Aulas por apenas R$60/hora</div>
+        <div class="cta-row" style="justify-content:center; margin-bottom:0;">
+          <a class="btn btn-secondary" style="background:#fff; color: var(--red); border:none; font-weight:900;" href="https://wa.me/5511983257263?text=Ol%C3%A1%2C%20quero%20agendar%20minha%20primeira%20conversa%20sobre%20as%20aulas%20de%20ingl%C3%AAs." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 - Professora Cyntia Santos. Todos os direitos reservados.</div>
+  </footer>
+</body>
+</html>
